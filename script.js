@@ -220,18 +220,53 @@ function janaNoTempahan() {
 }
 
 // Rekod ke Google Sheet di belakang tabir. WhatsApp TIDAK bergantung pada langkah ini.
-function rekodKeSheet(data) {
-  if (!CONFIG.SCRIPT_URL || CONFIG.SCRIPT_URL.startsWith("TAMPAL")) return;
+// Status dipaparkan di skrin "Tempahan diterima!" supaya mudah dikesan jika ada masalah.
+function statusRekod(teks, jenis) {
+  const el = $("statusRekod");
+  if (!el) return;
+  el.textContent = teks;
+  el.className = "status-rekod " + jenis;
+}
+
+async function rekodKeSheet(data) {
+  if (!CONFIG.SCRIPT_URL || CONFIG.SCRIPT_URL.startsWith("TAMPAL")) {
+    statusRekod("⚠ SCRIPT_URL belum ditetapkan dalam script.js", "gagal");
+    return;
+  }
+  statusRekod("Sedang merekod tempahan…", "proses");
+  const badan = JSON.stringify(data);
   try {
-    fetch(CONFIG.SCRIPT_URL, {
+    const res = await fetch(CONFIG.SCRIPT_URL, {
       method: "POST",
-      mode: "no-cors",          // tidak perlu baca jawapan, elak masalah CORS
-      keepalive: true,          // teruskan walaupun pelanggan beralih ke WhatsApp
       headers: { "Content-Type": "text/plain;charset=utf-8" },
-      body: JSON.stringify(data),
-    }).catch((err) => console.warn("Rekod ke Sheet gagal:", err));
+      body: badan,
+      redirect: "follow",
+    });
+    const teks = await res.text();
+    let hasil;
+    try { hasil = JSON.parse(teks); } catch (_) {
+      throw new Error("Jawapan bukan JSON (HTTP " + res.status + "), semak akses Web App = Anyone");
+    }
+    if (!hasil.ok) {
+      statusRekod("⚠ Tempahan ditolak oleh sistem: " + (hasil.mesej || "Ralat pelayan") + " Sila tetap sahkan di WhatsApp.", "gagal");
+      return;
+    }
+    statusRekod("✓ Tempahan telah direkod", "berjaya");
   } catch (err) {
-    console.warn("Rekod ke Sheet gagal:", err);
+    console.warn("Rekod (cara 1) gagal:", err);
+    // Cara 2: hantar tanpa membaca jawapan (mengelak sekatan CORS sesetengah pelayar)
+    try {
+      await fetch(CONFIG.SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: badan,
+      });
+      statusRekod("✓ Tempahan dihantar untuk direkod (" + err.message + ")", "berjaya");
+    } catch (err2) {
+      console.warn("Rekod (cara 2) gagal:", err2);
+      statusRekod("⚠ Tempahan belum direkod: " + err.message + ". Sila tetap sahkan di WhatsApp.", "gagal");
+    }
   }
 }
 

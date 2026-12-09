@@ -138,6 +138,10 @@ input:focus, textarea:focus { outline: none; border-color: var(--brand); box-sha
 .bayar .bank { width: 100%; margin-top: 8px; flex-direction: column; align-items: center; text-align: center; }
 .bayar .bank-akaun { justify-content: center; }
 
+.status-rekod { font-size: .78rem; margin: 0; color: var(--muted); }
+.status-rekod.berjaya { color: var(--ok); }
+.status-rekod.gagal { color: var(--err); font-weight: 600; }
+
 .hidden { display: none !important; }
 .kaki { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 24px; }
 
