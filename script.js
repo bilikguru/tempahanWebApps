@@ -3,7 +3,7 @@
    ========================================================= */
 const CONFIG = {
   // Tampal URL Web App Apps Script anda (berakhir dengan /exec)
-  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbwtTd8F0l1nL9grhiYurm8kyiRiGRmrlMWdFaiEE7PNrNKfPlBdSBOuZ7thqHgfgZBmow/exec",
+  SCRIPT_URL: "https://script.google.com/macros/s/AKfycbz92deOIfnlA08WogHDxeIyY0deEYwu1ulRen525BGnYIPSHS1wZDTf7vjXs3PvgJCdNg/exec",
 
   // No. WhatsApp anda (format antarabangsa, tanpa + atau -). Resit akan dihantar ke sini.
   WHATSAPP_ADMIN: "60126748330",
