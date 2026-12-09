@@ -21,8 +21,7 @@ const CONFIG = {
 // PENTING: id dan harga mesti SAMA dengan senarai PAKEJ dalam Code.gs
 const PAKEJ = [
   { id: "delima",    nama: "Semakan ID DELIMa",                 harga: 15, desc: "Apps semakan ID DELIMa" },
-  { id: "kehadiran", nama: "Semakan Rekod Kehadiran",           harga: 15, desc: "Apps semakan rekod kehadiran" },
-  { id: "pdp",       nama: "Tajuk PdP & Buku Latihan",          harga: 15, desc: "Apps rekod tajuk PdP dan buku latihan" },
+  { id: "kehadiran_pdp", nama: "Semakan Rekod Kehadiran, Tajuk PdP & Buku Latihan", harga: 15, desc: "Satu apps: semakan rekod kehadiran, tajuk PdP dan buku latihan" },
   { id: "transit",   nama: "Rekod Transit",                     harga: 30, desc: "Apps rekod transit" },
   { id: "custom",    nama: "Bantu Saya Bina Keperluan Sendiri", harga: 50, desc: "Apps khas mengikut keperluan anda" },
 ];
@@ -176,7 +175,7 @@ function sahkan() {
     gagal($("keperluan"), "Sila terangkan keperluan anda.");
   }
 
-  ["nama", "telefon", "emel", "sekolah"].forEach((id) => {
+  ["nama", "telefon", "emel"].forEach((id) => {
     if (!$(id).value.trim()) gagal($(id), "Sila lengkapkan ruangan bertanda merah.");
   });
   if ($("emel").value && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("emel").value)) gagal($("emel"), "Format emel tidak sah.");
@@ -191,7 +190,6 @@ function binaMesejWhatsapp(data, id, jumlah) {
   const garis = [];
   garis.push("*TEMPAHAN TEACHERSMART WEBAPPS — " + id + "*", "");
   garis.push("Nama: " + data.nama);
-  garis.push("Sekolah: " + data.sekolah);
   garis.push("Telefon: " + data.telefon);
   garis.push("Emel: " + data.emel, "");
   garis.push("*Apps diperlukan:*");
@@ -213,6 +211,7 @@ function binaMesejWhatsapp(data, id, jumlah) {
 borang.addEventListener("submit", async (e) => {
   e.preventDefault();
   $("ralat").textContent = "";
+  $("blokSandaran").classList.add("hidden");
 
   const mesejRalat = sahkan();
   if (mesejRalat) { $("ralat").textContent = mesejRalat; return; }
@@ -231,7 +230,6 @@ borang.addEventListener("submit", async (e) => {
     nama: $("nama").value.trim(),
     telefon: $("telefon").value.trim(),
     emel: $("emel").value.trim(),
-    sekolah: $("sekolah").value.trim(),
     pakej: pakejDipilih().map((p) => p.id),
     transit: adaTransit ? senaraiSubjek() : [],
     keperluan: $("keperluan").value.trim(),
@@ -257,7 +255,10 @@ borang.addEventListener("submit", async (e) => {
     window.scrollTo({ top: 0, behavior: "smooth" });
   } catch (err) {
     console.error(err);
-    $("ralat").textContent = "Tempahan gagal dihantar: " + err.message + " Sila cuba lagi.";
+    $("ralat").textContent = "Tempahan gagal direkod: " + err.message + " Sila cuba lagi, atau hantar terus melalui WhatsApp:";
+    const jumlah = pakejDipilih().reduce((s, p) => s + p.harga, 0);
+    $("btnWaSandaran").href = `https://wa.me/${CONFIG.WHATSAPP_ADMIN}?text=${encodeURIComponent(binaMesejWhatsapp(data, "(belum direkod)", jumlah))}`;
+    $("blokSandaran").classList.remove("hidden");
     btn.disabled = false;
     btn.textContent = "Hantar Tempahan";
   }

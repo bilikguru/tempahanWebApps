@@ -134,6 +134,8 @@ input:focus, textarea:focus { outline: none; border-color: var(--brand); box-sha
 .nota-wa { margin: 12px 0 0; font-size: .9rem; background: #ebfbee; border: 1px solid #b2f2bb; color: #2b5d34; padding: 12px 14px; border-radius: 10px; }
 .langkah-akhir { background: #fff9db; border: 1px solid #ffe066; color: #5c4813; padding: 12px 14px; border-radius: 10px; font-size: .92rem; max-width: 440px; margin: 4px 0 8px; }
 
+.sandaran { text-align: center; margin: 0; }
+
 .hidden { display: none !important; }
 .kaki { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 24px; }
 
