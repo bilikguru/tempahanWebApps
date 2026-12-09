@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tempahan TeacherSmart WebApps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="hero">
+      <span class="badge">Tempahan Dibuka</span>
+      <h1>Tempahan TeacherSmart WebApps</h1>
+      <p>Pilih apps yang anda perlukan dan isi maklumat. Selepas hantar, kirim resit bayaran kepada kami melalui WhatsApp.</p>
+    </header>
+
+    <form id="borang" novalidate>
+      <!-- 1. Pilih pakej -->
+      <section class="card">
+        <h2><span class="step">1</span> Pilih Apps</h2>
+        <p class="hint">Boleh pilih lebih daripada satu.</p>
+        <div id="senaraiPakej" class="pakej-grid"></div>
+
+        <div id="blokTransit" class="transit hidden">
+          <div class="transit-head">
+            <label>Butiran Rekod Transit <span class="req">*</span></label>
+            <span class="hint">Senaraikan subjek dan kelas yang diperlukan</span>
+          </div>
+          <div id="senaraiSubjek"></div>
+          <button type="button" id="btnTambahSubjek" class="btn-tambah">
+            <span class="plus">+</span> Tambah subjek
+          </button>
+        </div>
+
+        <div id="blokCustom" class="field hidden">
+          <label for="keperluan">Terangkan keperluan anda <span class="req">*</span></label>
+          <textarea id="keperluan" name="keperluan" rows="4" placeholder="Contoh: Saya mahu apps untuk merekod pinjaman buku perpustakaan kelas, boleh cetak laporan bulanan..."></textarea>
+        </div>
+      </section>
+
+      <!-- 2. Maklumat pemohon -->
+      <section class="card">
+        <h2><span class="step">2</span> Maklumat Anda</h2>
+        <div class="grid-2">
+          <div class="field">
+            <label for="nama">Nama penuh <span class="req">*</span></label>
+            <input id="nama" name="nama" type="text" autocomplete="name" required />
+          </div>
+          <div class="field">
+            <label for="telefon">No. telefon (WhatsApp) <span class="req">*</span></label>
+            <input id="telefon" name="telefon" type="tel" inputmode="tel" placeholder="0123456789" autocomplete="tel" required />
+          </div>
+          <div class="field">
+            <label for="emel">Emel <span class="req">*</span></label>
+            <input id="emel" name="emel" type="email" autocomplete="email" placeholder="nama@moe-dl.edu.my" required />
+          </div>
+          <div class="field">
+            <label for="sekolah">Nama sekolah <span class="req">*</span></label>
+            <input id="sekolah" name="sekolah" type="text" required />
+          </div>
+        </div>
+        <div class="field">
+          <label for="catatan">Catatan (pilihan)</label>
+          <textarea id="catatan" name="catatan" rows="2" placeholder="Apa-apa maklumat tambahan"></textarea>
+        </div>
+      </section>
+
+      <!-- 3. Bayaran -->
+      <section class="card">
+        <h2><span class="step">3</span> Bayaran</h2>
+        <div class="bank" id="infoBank"></div>
+        <p class="nota-wa">📲 Selepas tekan <b>Hantar Tempahan</b>, WhatsApp akan dibuka dengan butiran tempahan anda. Sila <b>lampirkan resit bayaran</b> dalam chat tersebut.</p>
+      </section>
+
+      <!-- Ringkasan -->
+      <section class="card ringkasan">
+        <div>
+          <div class="label-kecil">Jumlah bayaran</div>
+          <div class="jumlah" id="jumlah">RM0</div>
+          <div class="hint" id="ringkasItem">Tiada apps dipilih</div>
+        </div>
+        <button type="submit" id="btnHantar" class="btn">Hantar Tempahan</button>
+      </section>
+
+      <p id="ralat" class="ralat" role="alert"></p>
+    </form>
+
+    <!-- Paparan berjaya -->
+    <section id="berjaya" class="card berjaya hidden">
+      <div class="tick">✓</div>
+      <h2>Tempahan diterima!</h2>
+      <p>No. tempahan anda:</p>
+      <div class="no-tempahan" id="noTempahan"></div>
+      <div class="langkah-akhir">
+        <b>Langkah terakhir:</b> tekan butang di bawah, kemudian <b>lampirkan resit bayaran</b> dan hantar di WhatsApp. Tempahan hanya diproses selepas resit diterima.
+      </div>
+      <a id="btnWhatsapp" class="btn btn-wa" target="_blank" rel="noopener">Hantar resit di WhatsApp</a>
+      <p class="hint">Salinan pengesahan juga dihantar ke emel anda.</p>
+      <button type="button" class="btn btn-ghost" onclick="location.reload()">Buat tempahan lain</button>
+    </section>
+
+    <footer class="kaki">© <span id="tahun"></span> TeacherSmart WebApps</footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
