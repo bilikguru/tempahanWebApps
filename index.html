@@ -6,14 +6,14 @@
   <title>Tempahan TeacherSmart WebApps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=7" />
+  <link rel="stylesheet" href="style.css?v=8" />
 </head>
 <body>
   <main class="wrap">
     <header class="hero">
       <span class="badge">Tempahan Dibuka</span>
       <h1>Tempahan TeacherSmart WebApps</h1>
-      <p>Pilih apps yang anda perlukan dan isi maklumat. Selepas hantar, kirim resit bayaran kepada kami melalui WhatsApp.</p>
+      <p>Pilih apps yang anda perlukan dan isi maklumat. Maklumat bayaran dan QR akan dipaparkan selepas tempahan dihantar.</p>
     </header>
 
     <form id="borang" novalidate>
@@ -63,13 +63,6 @@
         </div>
       </section>
 
-      <!-- 3. Bayaran -->
-      <section class="card">
-        <h2><span class="step">3</span> Bayaran</h2>
-        <div class="bank" id="infoBank"></div>
-        <p class="nota-wa">📲 Selepas tekan <b>Hantar Tempahan</b>, WhatsApp akan dibuka dengan butiran tempahan anda. Sila <b>lampirkan resit bayaran</b> dalam chat tersebut.</p>
-      </section>
-
       <!-- Ringkasan -->
       <section class="card ringkasan">
         <div>
@@ -89,17 +82,24 @@
       <h2>Tempahan diterima!</h2>
       <p>No. tempahan anda:</p>
       <div class="no-tempahan" id="noTempahan"></div>
-      <div class="langkah-akhir">
-        <b>Langkah terakhir:</b> tekan butang di bawah, kemudian <b>lampirkan resit bayaran</b> dan hantar di WhatsApp. Tempahan hanya diproses selepas resit diterima.
+
+      <div class="bayar">
+        <div class="label-kecil">Jumlah perlu dibayar</div>
+        <div class="jumlah" id="jumlahBayar">RM0</div>
+        <div class="bank" id="infoBank"></div>
       </div>
-      <a id="btnWhatsapp" class="btn btn-wa" href="#">Hantar resit di WhatsApp</a>
-      <p class="hint">Salinan pengesahan juga dihantar ke emel anda.</p>
+
+      <div class="langkah-akhir">
+        <b>Sila sahkan tempahan anda.</b> Selepas membuat bayaran, tekan butang di bawah dan <b>lampirkan resit bayaran</b> di WhatsApp. Tempahan hanya diproses selepas resit diterima.
+      </div>
+      <a id="btnWhatsapp" class="btn btn-wa" href="#">Sahkan tempahan di WhatsApp</a>
+      <p class="hint">Salinan tempahan juga dihantar ke emel anda.</p>
       <button type="button" class="btn btn-ghost" onclick="location.reload()">Buat tempahan lain</button>
     </section>
 
     <footer class="kaki">© <span id="tahun"></span> TeacherSmart WebApps</footer>
   </main>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
 </body>
 </html>

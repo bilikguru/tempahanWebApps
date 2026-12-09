@@ -265,6 +265,7 @@ borang.addEventListener("submit", (e) => {
   borang.classList.add("hidden");
   $("berjaya").classList.remove("hidden");
   $("noTempahan").textContent = id;
+  $("jumlahBayar").textContent = rm(jumlah);
   $("btnWhatsapp").href = pautanWa;
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
