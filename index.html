@@ -6,7 +6,7 @@
   <title>Tempahan TeacherSmart WebApps</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="style.css?v=11" />
+  <link rel="stylesheet" href="style.css?v=12" />
 </head>
 <body>
   <main class="wrap">
@@ -19,18 +19,28 @@
     <!-- Demo apps -->
     <section class="card demo">
       <h2><span class="step demo-ikon">▶</span> Cuba demo dahulu</h2>
-      <p class="hint">Tekan untuk cuba apps sebenar sebelum membuat tempahan. Demo dibuka di tab baharu.</p>
+      <p class="hint">Cuba apps sebenar sebelum membuat tempahan. Demo dibuka di tab baharu.</p>
       <div class="demo-grid">
-        <a class="demo-item" href="https://script.google.com/macros/s/AKfycbzFaGYkanYh8q51qhXgYgTT1jYnswylFILacE8MrrxZIEv2D3IuL9YGWvhsfdvhjVvXSw/exec" target="_blank" rel="noopener">
+        <div class="demo-item">
           <span class="demo-tajuk">Semakan ID DELIMa</span>
-          <span class="demo-cta">Cuba demo →</span>
-        </a>
-        <a class="demo-item" href="https://script.google.com/macros/s/AKfycbz1B8LpnNwXPoyi-TW-aNrMdN_4BQSr4ibLBkBag1ly5fVV4x0O0zvsUnZ90Z7LZHqv/exec" target="_blank" rel="noopener">
+          <div class="demo-data">
+            <div class="label-kecil">Data contoh untuk dicuba</div>
+            <div class="data-baris"><span>Nama murid</span><b>SITI</b><button type="button" class="btn-salin" data-salin="SITI">Salin</button></div>
+            <div class="data-baris"><span>No. IC</span><b>1234567899</b><button type="button" class="btn-salin" data-salin="1234567899">Salin</button></div>
+            <div class="data-baris"><span>Nama guru</span><b>AHMAD ALBAB</b><button type="button" class="btn-salin" data-salin="AHMAD ALBAB">Salin</button></div>
+          </div>
+          <a class="demo-cta" href="https://script.google.com/macros/s/AKfycbzFaGYkanYh8q51qhXgYgTT1jYnswylFILacE8MrrxZIEv2D3IuL9YGWvhsfdvhjVvXSw/exec" target="_blank" rel="noopener">Cuba demo →</a>
+        </div>
+        <div class="demo-item">
           <span class="demo-tajuk">Perekodan PBD (Guru Subjek)</span>
-          <span class="demo-cta">Cuba demo →</span>
-        </a>
+          <a class="demo-cta" href="https://script.google.com/macros/s/AKfycbz1B8LpnNwXPoyi-TW-aNrMdN_4BQSr4ibLBkBag1ly5fVV4x0O0zvsUnZ90Z7LZHqv/exec" target="_blank" rel="noopener">Cuba demo →</a>
+        </div>
+        <div class="demo-item">
+          <span class="demo-tajuk">Rekod Transit</span>
+          <a class="demo-cta" href="https://script.google.com/macros/s/AKfycbxh1cJoJGjOhkcbUXYnPmQzngcMuZxfXL_IK9YTnBab__7knXvJ516-FJfSDdmziKWigg/exec" target="_blank" rel="noopener">Cuba demo →</a>
+        </div>
       </div>
-      <p class="hint demo-nota">Ini data contoh sahaja. Sila jangan masukkan maklumat sebenar murid.</p>
+      <p class="hint demo-nota">Semua demo menggunakan data contoh sahaja. Sila jangan masukkan maklumat sebenar murid.</p>
     </section>
 
     <form id="borang" novalidate>
@@ -118,6 +128,15 @@
     <footer class="kaki">© <span id="tahun"></span> TeacherSmart WebApps</footer>
   </main>
 
+  <script>
+    document.querySelectorAll(".demo [data-salin]").forEach(function (b) {
+      b.addEventListener("click", function () {
+        var asal = b.textContent;
+        var siap = function () { b.textContent = "Disalin ✓"; setTimeout(function () { b.textContent = asal; }, 1500); };
+        if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.salin).then(siap, function () {});
+      });
+    });
+  </script>
   <script src="script.js?v=10"></script>
 </body>
 </html>
