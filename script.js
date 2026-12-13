@@ -21,7 +21,7 @@ const CONFIG = {
 // PENTING: id dan harga mesti SAMA dengan senarai PAKEJ dalam Code.gs
 const PAKEJ = [
   { id: "delima",    nama: "Semakan ID DELIMa",                 harga: 15, desc: "Apps semakan ID DELIMa" },
-  { id: "kehadiran_pdp", nama: "Semakan Rekod Kehadiran, Tajuk PdP & Buku Latihan", harga: 15, desc: "Satu apps: semakan rekod kehadiran, tajuk PdP dan buku latihan" },
+  { id: "kehadiran_pdp", nama: "Checklist Guru Subjek (Kehadiran / Senarai Tajuk / Buku Latihan)", harga: 15, desc: "Satu apps: checklist kehadiran, senarai tajuk dan buku latihan" },
   { id: "transit",   nama: "Rekod Transit",                     harga: 30, desc: "Apps rekod transit" },
   { id: "custom",    nama: "Bantu Saya Bina Keperluan Sendiri", harga: 50, desc: "Apps khas mengikut keperluan anda" },
 ];
